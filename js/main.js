@@ -70,11 +70,84 @@ function centerSlide() {
   scaleSlides();
 }
 
+// Десктоп: плавна перестановка карток (FLIP)
+const FLIP_TIMING = { duration: 800, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }; // easeInOutCubic
+let flips = [];
+let fading = new Set();
+
+function stopFlip() {
+  flips.forEach((animation) => animation.cancel());
+  flips = [];
+  fading.clear();
+}
+
+// видиме положення картки, разом із незавершеною анімацією
+function measure(slide) {
+  const caption = slide.querySelector(".service__caption");
+  const box = caption.getBoundingClientRect();
+  return {
+    media: slide.querySelector(".service__media").getBoundingClientRect(),
+    caption: box,
+    // стрілка стоїть біля правого краю підпису, тож вона показує його видиму ширину
+    width: caption.querySelector("img").getBoundingClientRect().right - box.left,
+    opacity: fading.has(slide) ? Number(getComputedStyle(slide).opacity) : 1,
+  };
+}
+
+function animate(element, from, to = { transform: "none" }, options) {
+  flips.push(element.animate([from, to], { ...FLIP_TIMING, ...options }));
+}
+
+function playFlip(before, wrapped) {
+  [...track.children].forEach((slide) => {
+    // картка, що переходить на інший край, не летить, а проявляється під рештою
+    slide.style.zIndex = slide === wrapped ? 0 : 1;
+    if (slide === wrapped) {
+      fading.add(slide);
+      flips.push(slide.animate(
+        [{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }],
+        { duration: FLIP_TIMING.duration },
+      ));
+      return;
+    }
+
+    const first = before.get(slide);
+    const last = measure(slide);
+    const caption = slide.querySelector(".service__caption");
+    const shift = (a, b) => `translate(${a.left - b.left}px, ${a.top - b.top}px)`;
+
+    animate(
+      slide.querySelector(".service__media"),
+      {
+        transformOrigin: "0 0",
+        transform: `${shift(first.media, last.media)} scale(${first.media.width / last.media.width}, ${first.media.height / last.media.height})`,
+      },
+      { transformOrigin: "0 0", transform: "none" },
+    );
+    // назва та стрілка тільки переїжджають, тому не розтягуються
+    animate(caption, { transform: shift(first.caption, last.caption) });
+    animate(caption.querySelector("img"), { transform: `translateX(${first.width - last.width}px)` });
+    animate(caption, { transform: `scaleX(${first.width / last.width})` }, undefined, { pseudoElement: "::after" });
+
+    if (first.opacity < 1) {
+      fading.add(slide);
+      animate(slide, { opacity: first.opacity }, { opacity: 1 });
+    }
+  });
+}
+
 function rotate(step) {
-  if (step > 0) track.append(track.firstElementChild);
-  else track.prepend(track.lastElementChild);
+  const flip = !mobileSlider.matches && !stillCards.matches && "animate" in track;
+  // спершу запам'ятовуємо, де картки зараз, потім переставляємо
+  const before = flip && new Map([...track.children].map((slide) => [slide, measure(slide)]));
+  const wrapped = step > 0 ? track.firstElementChild : track.lastElementChild;
+  stopFlip();
+
+  if (step > 0) track.append(wrapped);
+  else track.prepend(wrapped);
   [...track.children].forEach((slide, i) => slide.classList.toggle("is-active", i === 1));
   centerSlide();
+  if (flip) playFlip(before, wrapped);
 }
 
 function settle() {
@@ -111,6 +184,12 @@ if ("onscrollend" in window) {
 track.addEventListener("scroll", () => {
   scaleFrame ||= requestAnimationFrame(scaleSlides);
 }, { passive: true });
-stillCards.addEventListener("change", scaleSlides);
-window.addEventListener("resize", centerSlide);
+stillCards.addEventListener("change", () => {
+  stopFlip();
+  scaleSlides();
+});
+window.addEventListener("resize", () => {
+  stopFlip();
+  centerSlide();
+});
 centerSlide();

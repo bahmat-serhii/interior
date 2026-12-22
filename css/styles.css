@@ -634,7 +634,7 @@ h3 { margin: 0; font-size: inherit; font-weight: 500; }
     scroll-snap-type: none;
   }
 
-  .service { flex: 420 1 0; min-width: 0; }
+  .service { position: relative; flex: 420 1 0; min-width: 0; }
   .service.is-active { flex-grow: 856; }
   .service.is-active .service__media { aspect-ratio: 856 / 840; }
 
@@ -643,6 +643,20 @@ h3 { margin: 0; font-size: inherit; font-weight: 500; }
     margin: 1.25vw 0 0;
     gap: 4px;
     font-size: clamp(12px, 0.9375vw, 18px);
+    position: relative;
+    background: none;
+  }
+
+  /* лінія окремим шаром: під час перестановки карток міняється лише її довжина */
+  .service__caption::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: url("../assets/line.svg") 0 0 / 100% 100% no-repeat;
+    transform-origin: 0 0;
   }
 
   .service.is-active .service__caption img { width: 24px; height: 24px; margin: -2px 0; }
