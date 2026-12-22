@@ -217,9 +217,7 @@ h2 { margin: 0; font-weight: 500; }
   scroll-snap-stop: always;
 }
 
-.service__card { display: block; width: 68.5%; }
-.service:first-child .service__card { margin-left: auto; }
-.service.is-active .service__card { width: 100%; margin: 0; }
+.service__card { display: block; }
 
 .service__media {
   position: relative;
@@ -227,8 +225,6 @@ h2 { margin: 0; font-weight: 500; }
   overflow: hidden;
   aspect-ratio: 1;
 }
-
-.service.is-active .service__media { aspect-ratio: 311 / 305; }
 
 .service__media img {
   position: absolute;
@@ -257,8 +253,23 @@ h2 { margin: 0; font-weight: 500; }
 
 .service__caption img { margin-block: -2px; }
 
-.service.is-active .service__caption { margin: 16px 0 0 -16px; font-size: 18px; }
-.service.is-active .service__caption img { width: 32px; max-width: none; height: 32px; margin: -6px -6px -6px 0; }
+
+/* Мобайл: у верстці всі картки однакові, бічні зменшує лише scale.
+   Під час свайпу значення оновлює js/main.js */
+@media (max-width: 767px) {
+  .service__media { aspect-ratio: 311 / 305; }
+  .service__card { transform-origin: 50% 0; }
+  .service:not(.is-active) .service__card { transform: scale(0.685); }
+  .service:first-child .service__card { transform-origin: 100% 0; }
+  .service:last-child .service__card { transform-origin: 0 0; }
+  .service:last-child:not(.is-active) { --offset: 1; }
+  .service__caption {
+    margin: 16px 0 0 -16px;
+    font-size: 18px;
+    transform: translateX(calc(var(--offset, 0) * 16px));
+  }
+  .service__caption img { width: 32px; max-width: none; height: 32px; margin: -6px -6px -6px 0; }
+}
 
 /* Projects */
 .projects {
@@ -625,8 +636,6 @@ h3 { margin: 0; font-size: inherit; font-weight: 500; }
 
   .service { flex: 420 1 0; min-width: 0; }
   .service.is-active { flex-grow: 856; }
-  .service__card,
-  .service:first-child .service__card { width: 100%; margin: 0; }
   .service.is-active .service__media { aspect-ratio: 856 / 840; }
 
   .service__caption,
