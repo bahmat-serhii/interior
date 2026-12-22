@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FORMFIELD — Interior design studio</title>
+    <meta name="description" content="FORMFIELD is an interior design studio for residential and commercial projects: interior design, spatial planning and concept development." />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="home">
+        <picture>
+          <source media="(max-width: 599px)" srcset="./assets/hero-mobile.webp" width="1024" height="683" />
+          <img class="hero__bg" src="./assets/hero.webp" width="1024" height="683" alt="Bright open-plan living room with a cream sofa, an armchair and a dark wooden coffee table" fetchpriority="high" />
+        </picture>
+
+        <header class="header">
+          <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+            <img src="./assets/menu.svg" alt="" />
+          </button>
+          <h1 class="logo">FORMFIELD</h1>
+          <nav class="nav" aria-label="Main">
+            <ul><li><a href="#home">HOME</a></li><li><a href="#about">ABOUT</a></li></ul>
+            <ul><li><a href="#services">SERVICES</a></li><li><a href="#projects">PROJECTS</a></li></ul>
+            <ul><li><a href="#focus">FOCUS</a></li><li><a href="#process">PROCESS</a></li></ul>
+            <ul><li><a href="#philosophy">PHILOSOPHY</a></li></ul>
+            <ul><li><a class="underline" href="#contact">CONTACT</a></li></ul>
+          </nav>
+        </header>
+
+        <a class="cta" href="#contact">
+          <picture>
+            <source media="(max-width: 767px)" srcset="./assets/circle-mobile.svg" />
+            <img class="cta__circle" src="./assets/circle.svg" alt="" />
+          </picture>
+          <span class="cta__label">
+            <picture>
+              <source media="(max-width: 767px)" srcset="./assets/arrow-mobile.svg" />
+              <img class="cta__arrow" src="./assets/arrow.svg" alt="" />
+            </picture>
+            <span class="cta__text">Book a consultation</span>
+          </span>
+        </a>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <p class="about__eyebrow">ABOUT</p>
+        <h2 class="about__title" id="about-title">
+          An approach<br />
+          defined by<br />
+          <span class="about__indent">clarity</span> <br class="br-mobile" />and <br class="br-desktop" /><span class="about__last">purpose</span>
+        </h2>
+        <ul class="stats">
+          <li class="stat">
+            <span class="stat__index" aria-hidden="true">01</span>
+            <span class="stat__dots" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+            </span>
+            <span class="stat__value">10</span>
+            <span class="stat__label">Years of practice</span>
+          </li>
+          <li class="stat">
+            <span class="stat__index" aria-hidden="true">02</span>
+            <span class="stat__dots" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+            </span>
+            <span class="stat__value">280</span>
+            <span class="stat__label">Projects delivered</span>
+          </li>
+          <li class="stat">
+            <span class="stat__index" aria-hidden="true">03</span>
+            <span class="stat__dots" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+            </span>
+            <span class="stat__value">9</span>
+            <span class="stat__label">Awards received</span>
+          </li>
+          <li class="stat">
+            <span class="stat__index" aria-hidden="true">04</span>
+            <span class="stat__dots" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/dots-mobile.svg" />
+                <img src="./assets/dots.svg" alt="" />
+              </picture>
+            </span>
+            <span class="stat__value">45</span>
+            <span class="stat__label">Trusted partnerships</span>
+          </li>
+        </ul>
+        <p class="about__text">We work with residential and commercial projects, shaping environments that respond to modern living and human experience.</p>
+      </section>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <h2 class="services__title" id="services-title"><span>Design</span> <span>services</span></h2>
+        <div class="slider__controls">
+          <button class="slider__button" type="button" data-step="-1" aria-label="Previous service" aria-controls="services-track">
+            <img src="./assets/slider-prev.svg" alt="" />
+          </button>
+          <button class="slider__button" type="button" data-step="1" aria-label="Next service" aria-controls="services-track">
+            <img src="./assets/slider-next.svg" alt="" />
+          </button>
+        </div>
+        <ul class="slider__track" id="services-track">
+          <li class="service">
+            <a class="service__card" href="#contact">
+              <span class="service__media">
+                <img src="./assets/service-interior.webp" srcset="./assets/service-interior-526.webp 526w, ./assets/service-interior.webp 876w" sizes="(max-width: 767px) 83vw, 45vw" width="876" height="1024" alt="Suspended black fireplace beside a beige lounge chair and a potted palm" loading="lazy" />
+              </span>
+              <span class="service__caption">
+                Interior Design
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./assets/service-arrow-mobile.svg" />
+                  <img src="./assets/slider-next.svg" alt="" />
+                </picture>
+              </span>
+            </a>
+          </li>
+          <li class="service is-active">
+            <a class="service__card" href="#contact">
+              <span class="service__media">
+                <img src="./assets/service-spatial.webp" srcset="./assets/service-spatial-614.webp 614w, ./assets/service-spatial.webp 1024w" sizes="(max-width: 767px) 83vw, 45vw" width="1024" height="738" alt="Living room with a curved sofa, a round wooden table and a black chair" loading="lazy" />
+              </span>
+              <span class="service__caption">
+                Spatial Planning
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./assets/service-arrow-mobile.svg" />
+                  <img src="./assets/slider-next.svg" alt="" />
+                </picture>
+              </span>
+            </a>
+          </li>
+          <li class="service">
+            <a class="service__card" href="#contact">
+              <span class="service__media">
+                <img class="service__img--concept" src="./assets/service-concept.webp" srcset="./assets/service-concept-720.webp 720w, ./assets/service-concept.webp 1200w" sizes="(max-width: 767px) 115vw, 62vw" width="1200" height="864" alt="Dining area with black chairs in front of floor-to-ceiling windows" loading="lazy" />
+              </span>
+              <span class="service__caption">
+                Concept Development
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./assets/service-arrow-mobile.svg" />
+                  <img src="./assets/slider-next.svg" alt="" />
+                </picture>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <h2 class="projects__title" id="projects-title"><span>Selected</span> <span>projects</span></h2>
+        <ul class="projects__grid">
+          <li class="project project--apartment">
+            <span class="project__media">
+              <img src="./assets/project-apartment.webp" srcset="./assets/project-apartment-800.webp 800w, ./assets/project-apartment.webp 2200w" sizes="(max-width: 767px) 123vw, 48vw" width="2200" height="1514" alt="Open kitchen with bar stools and a dining table in warm light" loading="lazy" />
+            </span>
+            <p class="project__caption">
+              <span>Private Apartment</span>
+              <span class="project__city">Berlin</span>
+            </p>
+          </li>
+          <li class="project project--loft">
+            <span class="project__media">
+              <img src="./assets/project-loft.webp" srcset="./assets/project-loft-800.webp 800w, ./assets/project-loft.webp 2200w" sizes="(max-width: 767px) 111vw, 56vw" width="2200" height="1299" alt="White living room with a round mirror, a curved wooden table and a soft rug" loading="lazy" />
+            </span>
+            <p class="project__caption">
+              <span>Minimal Loft</span>
+              <span class="project__city">New York</span>
+            </p>
+          </li>
+          <li class="project project--townhouse">
+            <span class="project__media">
+              <img src="./assets/project-townhouse.webp" srcset="./assets/project-townhouse-720.webp 720w, ./assets/project-townhouse.webp 1200w" sizes="(max-width: 767px) 137vw, 65vw" width="1200" height="864" alt="Dining room with a black table, cream chairs and a thin pendant lamp" loading="lazy" />
+            </span>
+            <p class="project__caption">
+              <span>Modern Townhouse</span>
+              <span class="project__city">London</span>
+            </p>
+          </li>
+          <li class="project project--house">
+            <span class="project__media">
+              <img src="./assets/project-house.webp" srcset="./assets/project-house-614.webp 614w, ./assets/project-house.webp 1024w" sizes="(max-width: 767px) 92vw, 24vw" width="1024" height="738" alt="Minimal lounge with a low black coffee table and a white sofa" loading="lazy" />
+            </span>
+            <p class="project__caption">
+              <span>Contemporary House</span>
+              <span class="project__city">Copenhagen</span>
+            </p>
+          </li>
+        </ul>
+        <p class="projects__text">that reflect our approach to form,<br /> light and spatial harmony.</p>
+      </section>
+
+      <section class="focus" id="focus" aria-labelledby="focus-title">
+        <h2 class="focus__title" id="focus-title"><span>Design</span> <span>focus</span></h2>
+        <div class="focus__media focus__media--small">
+          <img src="./assets/focus-small.webp" srcset="./assets/focus-small-800.webp 800w, ./assets/focus-small.webp 2048w" sizes="(max-width: 767px) 106vw, 23vw" width="2048" height="2048" alt="Living space with a sculptural pouf, a curved armchair and a dark wooden table" loading="lazy" />
+        </div>
+        <div class="focus__keywords">
+          <p>Keywords:</p>
+          <ul>
+            <li>Form</li>
+            <li>Light</li>
+            <li>Balance</li>
+            <li>Function</li>
+            <li>Material</li>
+          </ul>
+        </div>
+        <div class="focus__text">
+          <p>Our work is driven by structure and intention.</p>
+          <p>We design spaces where every element has a reason — nothing excessive, nothing accidental.</p>
+        </div>
+        <div class="focus__media focus__media--large">
+          <img src="./assets/focus-large.webp" srcset="./assets/focus-large-800.webp 800w, ./assets/focus-large.webp 2200w" sizes="(max-width: 767px) 100vw, 67vw" width="2200" height="1467" alt="White apartment with a beige sofa, a linear pendant lamp and a marble floor" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="process" id="process" aria-labelledby="process-title">
+        <h2 class="process__title" id="process-title">Process</h2>
+        <p class="process__eyebrow">Step by step</p>
+        <div class="process__media process__media--small">
+          <img src="./assets/process-small.webp" srcset="./assets/process-small-800.webp 800w, ./assets/process-small.webp 1824w" sizes="(max-width: 767px) 92vw, 22vw" width="1824" height="2272" alt="Living room with a wall-mounted TV, light sofas and sheer curtains" loading="lazy" />
+        </div>
+        <div class="process__media process__media--large">
+          <img src="./assets/process-large.webp" srcset="./assets/process-large-800.webp 800w, ./assets/process-large.webp 2200w" sizes="(max-width: 767px) 100vw, 64vw" width="2200" height="1315" alt="Kitchen with a marble island, three black bar stools and an oval coffee table" loading="lazy" />
+        </div>
+        <ol class="process__steps">
+          <li>
+            <h3>Research</h3>
+            <p>Understanding the space<span class="only-desktop">, context</span> and client needs.</p>
+          </li>
+          <li>
+            <h3>Concept</h3>
+            <p>Developing a clear design direction and spatial logic.</p>
+          </li>
+          <li>
+            <h3>Design</h3>
+            <p>Refining layouts, materials and visual details.</p>
+          </li>
+          <li>
+            <h3>Delivery</h3>
+            <p>Final presentation and project completion.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="philosophy" id="philosophy" aria-labelledby="philosophy-title">
+        <p class="philosophy__eyebrow">PHILOSOPHY</p>
+        <h2 class="philosophy__title" id="philosophy-title">
+          Design begins <br class="br-mobile" />with<br />
+          understanding<br />
+          <span>space.</span>
+        </h2>
+        <div class="philosophy__media">
+          <img src="./assets/philosophy.webp" srcset="./assets/philosophy-800.webp 800w, ./assets/philosophy.webp 2200w" sizes="(max-width: 767px) 197vw, 51vw" width="2200" height="1584" alt="Black oval coffee table, side table and floor lamp against a white wall" loading="lazy" />
+        </div>
+        <div class="philosophy__text">
+          <p>By focusing on simplicity, material honesty and visual balance, we create interiors that feel natural, intentional and timeless.</p>
+          <p>Every decision is made with care — nothing excessive, nothing accidental.</p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact__intro">
+          <h2 class="contact__title" id="contact-title">Let’s create</h2>
+          <div class="contact__text">
+            <p>a space shaped by clarity and balance.</p>
+            <p>Tell us about your project, goals, and vision — we’ll help shape it into a thoughtful interior.</p>
+            <p>We’re open to collaborations and new ideas.</p>
+          </div>
+        </div>
+
+        <footer class="contact__footer">
+          <address class="contact__details">
+            <div class="contact__item contact__item--email">
+              <p class="contact__label">Email</p>
+              <a class="upper" href="mailto:hello@formfield.studio">hello@formfield.studio</a>
+            </div>
+            <div class="contact__item contact__item--phone">
+              <p class="contact__label">Phone</p>
+              <a href="tel:+80625128503">+80625128503</a>
+            </div>
+            <div class="contact__item contact__item--social">
+              <p class="contact__label">Lets connect</p>
+              <ul>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">Telegram</a></li>
+              </ul>
+            </div>
+          </address>
+        </footer>
+
+        <div class="contact__media">
+          <img src="./assets/contact.webp" srcset="./assets/contact-787.webp 787w, ./assets/contact.webp 1312w" sizes="(max-width: 767px) 100vw, 100vw" width="1312" height="784" alt="Living room with a long beige sofa, side tables and two pendant lamps" loading="lazy" />
+        </div>
+      </section>
+    </main>
+
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+      <p class="logo">FORMFIELD</p>
+      <button class="menu__close" type="button" aria-label="Close menu">
+        <img src="./assets/close.svg" alt="" />
+      </button>
+      <ul class="menu__nav">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#focus">FOCUS</a></li>
+        <li><a href="#process">PROCESS</a></li>
+        <li><a href="#philosophy">PHILOSOPHY</a></li>
+      </ul>
+      <ul class="menu__contacts">
+        <li><a class="underline upper" href="mailto:hello@formfield.studio">hello@formfield.studio</a></li>
+        <li><a href="tel:+80625128503">+80625128503</a></li>
+        <li><a class="underline" href="#">Instagram</a></li>
+        <li><a class="underline" href="#">Telegram</a></li>
+      </ul>
+    </div>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>
